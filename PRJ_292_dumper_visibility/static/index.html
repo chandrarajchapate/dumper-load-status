@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PRJ_292 — Load Status Command</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<!-- Login screen -->
+<div id="login-screen" class="login-screen">
+  <form id="login-form" class="login-card">
+    <div class="login-logo">
+      <span class="login-logo-badge">P292</span>
+      <div>
+        <div class="login-title">Load Status Command</div>
+        <div class="login-subtitle">Shovel Operator Access</div>
+      </div>
+    </div>
+    <label>Username
+      <input type="text" id="username" autocomplete="username" value="operator" />
+    </label>
+    <label>Password
+      <input type="password" id="password" autocomplete="current-password" value="operator123" />
+    </label>
+    <button type="submit">Sign in</button>
+    <div id="login-error" class="login-error"></div>
+    <div class="login-hint">Demo credentials are pre-filled — this authenticates against a real JWT-secured API.</div>
+  </form>
+</div>
+
+<!-- Dashboard -->
+<div id="dashboard" class="dashboard hidden">
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="brand-badge">🚛</div>
+      <div>
+        <div class="brand-title">Load Status Command</div>
+        <div class="brand-subtitle">PRJ_292 · Shovel Operator View · Pit Sector 4</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="role-indicator" class="pill"></span>
+      <span id="ai-indicator" class="pill">⚙ AI classifier active</span>
+      <span id="conn-indicator" class="pill pill-good">● connecting…</span>
+      <button id="report-btn" class="report-btn hidden">⬇ Shift report (PDF)</button>
+      <button id="logout-btn" class="logout-btn">Sign out</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <main class="main-col">
+      <section class="summary-strip" id="summary-strip"></section>
+
+      <section class="dispatch-panel">
+        <div class="dispatch-title">🧭 Dispatch recommendation</div>
+        <div id="dispatch-panel"></div>
+      </section>
+
+      <section class="dumper-grid" id="dumper-grid"></section>
+      <section class="trend-panel">
+        <div class="trend-title">📈 Fleet average fill — live trend</div>
+        <canvas id="trend-canvas" width="900" height="120"></canvas>
+      </section>
+    </main>
+
+    <aside class="alerts-panel">
+      <div class="alerts-title">📡 Live alert feed</div>
+      <div id="alerts-list" class="alerts-list"></div>
+    </aside>
+  </div>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
